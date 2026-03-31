@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result — Relations Checker</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="math-bg" id="mathBg"></div>
+
+    <div class="container result-page">
+        <header>
+            <div class="badge">Analysis Result</div>
+            <h1>Relation <span>Properties</span></h1>
+        </header>
+
+        <!-- Input Summary -->
+        <div class="input-summary">
+            <div class="summary-item">
+                <span class="summary-label">Set S</span>
+                <span class="summary-value">{ {{ elements | join(', ') }} }</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Relation R</span>
+                <span class="summary-value">{ {% for p in relation %}({{p[0]}},{{p[1]}}){% if not loop.last %}, {% endif
+                    %}{% endfor %} }</span>
+            </div>
+        </div>
+
+        <!-- Relation Matrix -->
+        <div class="card">
+            <h2><span class="card-icon">📊</span> Relation Matrix</h2>
+            <div class="matrix-wrap">
+                <table class="matrix-table">
+                    <thead>
+                        <tr>
+                            <th class="corner">R</th>
+                            {% for el in sorted_elements %}<th>{{ el }}</th>{% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i, row in enumerate(matrix) %}
+                        <tr>
+                            <th>{{ sorted_elements[i] }}</th>
+                            {% for cell in row %}
+                            <td class="{% if cell == 1 %}cell-one{% else %}cell-zero{% endif %}">{{ cell }}</td>
+                            {% endfor %}
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Properties Grid -->
+        <div class="props-grid">
+
+            <div class="prop-card {% if reflexive %}prop-yes{% else %}prop-no{% endif %}">
+                <div class="prop-header">
+                    <span class="prop-icon">{% if reflexive %}✓{% else %}✗{% endif %}</span>
+                    <h3>Reflexive</h3>
+                    <span class="prop-badge {% if reflexive %}badge-yes{% else %}badge-no{% endif %}">{% if reflexive
+                        %}YES{% else %}NO{% endif %}</span>
+                </div>
+                <p class="prop-rule"><em>∀a ∈ S: (a,a) ∈ R</em></p>
+                {% if reflexive %}
+                <p class="prop-detail">All diagonal pairs present: {{ ref_result | join(', ') }}</p>
+                {% else %}
+                <p class="prop-detail">Missing pairs: <strong>{{ ref_result | join(', ') }}</strong></p>
+                {% endif %}
+            </div>
+
+            <div class="prop-card {% if symmetric %}prop-yes{% else %}prop-no{% endif %}">
+                <div class="prop-header">
+                    <span class="prop-icon">{% if symmetric %}✓{% else %}✗{% endif %}</span>
+                    <h3>Symmetric</h3>
+                    <span class="prop-badge {% if symmetric %}badge-yes{% else %}badge-no{% endif %}">{% if symmetric
+                        %}YES{% else %}NO{% endif %}</span>
+                </div>
+                <p class="prop-rule"><em>∀(a,b) ∈ R → (b,a) ∈ R</em></p>
+                {% if symmetric %}
+                <p class="prop-detail">All pairs have their symmetric counterpart.</p>
+                {% else %}
+                <p class="prop-detail">Missing: <strong>{{ sym_result | join(', ') }}</strong></p>
+                {% endif %}
+            </div>
+
+            <div class="prop-card {% if transitive %}prop-yes{% else %}prop-no{% endif %}">
+                <div class="prop-header">
+                    <span class="prop-icon">{% if transitive %}✓{% else %}✗{% endif %}</span>
+                    <h3>Transitive</h3>
+                    <span class="prop-badge {% if transitive %}badge-yes{% else %}badge-no{% endif %}">{% if transitive
+                        %}YES{% else %}NO{% endif %}</span>
+                </div>
+                <p class="prop-rule"><em>∀(a,b),(b,c) ∈ R → (a,c) ∈ R</em></p>
+                {% if transitive %}
+                <p class="prop-detail">Transitivity holds for all pairs.</p>
+                {% else %}
+                <p class="prop-detail">Missing: <strong>{{ trans_result | join(', ') }}</strong></p>
+                {% endif %}
+            </div>
+
+            <div class="prop-card {% if antisymmetric %}prop-yes{% else %}prop-no{% endif %}">
+                <div class="prop-header">
+                    <span class="prop-icon">{% if antisymmetric %}✓{% else %}✗{% endif %}</span>
+                    <h3>Antisymmetric</h3>
+                    <span class="prop-badge {% if antisymmetric %}badge-yes{% else %}badge-no{% endif %}">{% if
+                        antisymmetric %}YES{% else %}NO{% endif %}</span>
+                </div>
+                <p class="prop-rule"><em>∀(a,b) ∈ R and a≠b → (b,a) ∉ R</em></p>
+                {% if antisymmetric %}
+                <p class="prop-detail">No violating pairs found.</p>
+                {% else %}
+                <p class="prop-detail">Violating: <strong>{{ anti_result | join(', ') }}</strong></p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Special Relations -->
+        <div class="special-section">
+            <h2><span class="card-icon">🏆</span> Special Relation Types</h2>
+            <div class="special-grid">
+                <div class="special-card {% if is_equivalence %}special-active{% endif %}">
+                    <div class="special-status">{% if is_equivalence %}✓{% else %}✗{% endif %}</div>
+                    <h3>Equivalence Relation</h3>
+                    <p>Reflexive + Symmetric + Transitive</p>
+                    {% if is_equivalence %}<div class="special-tag">This IS an Equivalence Relation! 🎉</div>{% endif %}
+                </div>
+                <div class="special-card {% if is_partial_order %}special-active{% endif %}">
+                    <div class="special-status">{% if is_partial_order %}✓{% else %}✗{% endif %}</div>
+                    <h3>Partial Order</h3>
+                    <p>Reflexive + Antisymmetric + Transitive</p>
+                    {% if is_partial_order %}<div class="special-tag">This IS a Partial Order! 🎉</div>{% endif %}
+                </div>
+            </div>
+        </div>
+
+        <a href="/" class="back-btn">← Check Another Relation</a>
+
+        <!-- FEEDBACK SECTION -->
+        <div class="feedback-section">
+            <h2>📝 Give Feedback</h2>
+
+            {% with messages = get_flashed_messages() %}
+            {% if messages %}
+            {% for msg in messages %}
+            {% if msg == 'success' %}
+            <div class="flash-success">✅ Thank you! Your feedback has been submitted for review.</div>
+            {% endif %}
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="/submit_feedback" class="feedback-form">
+                <input type="text" name="name" placeholder="Your Name" required maxlength="80">
+                <textarea name="message" placeholder="Your Feedback" rows="3" required maxlength="500"></textarea>
+                <button type="submit" class="feedback-submit-btn">Submit Feedback</button>
+            </form>
+
+            <hr class="feedback-divider">
+            <p class="recent-feedback-title">📢 Recent Feedback</p>
+            <div class="feedback-list">
+                {% if feedback %}
+                {% for fb in feedback %}
+                <div class="feedback-item">
+                    <div class="fb-name">{{ fb.name }}</div>
+                    <div class="fb-msg">{{ fb.message }}</div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <p class="no-feedback">No feedback yet. Be the first to share!</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <footer>
+            <p>Developed by <strong>Pawan Singh</strong></p>
+        </footer>
+    </div>
+
+    <script>
+        const symbols = ['∑', '∫', 'π', '∞', '√', '∂', '∇', '∈', '∉', '⊆', '⊇', '∩', '∪', '≡', '≠', '≤', '≥', '∀', '∃', '∧', '∨', '¬', '→', '↔', 'α', 'β', 'γ', 'λ', 'θ', 'Δ', 'Ω', 'ℝ', 'ℕ', 'ℤ'];
+        const bg = document.getElementById('mathBg');
+        for (let i = 0; i < 30; i++) {
+            const span = document.createElement('span');
+            span.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            const size = Math.random() * 52 + 18;
+            span.style.cssText = `left:${Math.random() * 100}%;font-size:${size}px;animation-duration:${Math.random() * 20 + 12}s;animation-delay:${Math.random() * 18}s;opacity:0;`;
+            bg.appendChild(span);
+        }
+    </script>
+</body>
+
+</html>

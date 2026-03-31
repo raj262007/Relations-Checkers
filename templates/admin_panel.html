@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel — Relations Checker</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1>🛡️ Admin Panel</h1>
+            <a href="/admin/logout" class="logout-btn">Logout</a>
+        </div>
+
+        <!-- PENDING FEEDBACK -->
+        <p class="admin-section-title">⏳ Pending Approval ({{ pending | length }})</p>
+        {% if pending %}
+        {% for fb in pending %}
+        <div class="admin-feedback-card">
+            <div class="fb-info">
+                <div class="fb-name">{{ fb.name }}</div>
+                <div class="fb-msg">{{ fb.message }}</div>
+                <div class="fb-time">{{ fb.created_at }}</div>
+            </div>
+            <div class="admin-actions">
+                <a href="/admin/approve/{{ fb.id }}" class="btn-approve">✓ Approve</a>
+                <a href="/admin/reject/{{ fb.id }}" class="btn-reject">✗ Delete</a>
+            </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <div class="empty-state">🎉 No pending feedback!</div>
+        {% endif %}
+
+        <br>
+
+        <!-- APPROVED FEEDBACK -->
+        <p class="admin-section-title">✅ Approved & Visible (Top 5 shown on site)</p>
+        {% if approved %}
+        {% for fb in approved %}
+        <div class="admin-feedback-card">
+            <div class="fb-info">
+                <div class="fb-name">{{ fb.name }}</div>
+                <div class="fb-msg">{{ fb.message }}</div>
+                <div class="fb-time">{{ fb.created_at }}</div>
+            </div>
+            <div class="admin-actions">
+                <span class="approved-badge">✓ LIVE</span>
+                <a href="/admin/reject/{{ fb.id }}" class="btn-reject">✗ Remove</a>
+            </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <div class="empty-state">No approved feedback yet. Approve some from above!</div>
+        {% endif %}
+    </div>
+</body>
+
+</html>

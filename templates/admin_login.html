@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login — Relations Checker</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="math-bg" id="mathBg"></div>
+    <div class="login-wrap">
+        <div class="login-card">
+            <h2>🔐 Admin Login</h2>
+            <p>Relations Checker — Admin Panel</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, msg in messages %}
+            <div class="error-msg">⚠ {{ msg }}</div>
+            {% endfor %}
+            {% endwith %}
+
+            <form method="POST">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" name="username" placeholder="Enter username" required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="login-btn">Login to Admin Panel →</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const symbols = ['∑', '∫', 'π', '∞', '√', '∂', '∇', '∈', '∀', '∃', 'α', 'β', 'γ', 'λ', 'θ', 'Δ', 'Ω', 'ℝ', 'ℕ'];
+        const bg = document.getElementById('mathBg');
+        for (let i = 0; i < 20; i++) {
+            const span = document.createElement('span');
+            span.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            const size = Math.random() * 44 + 16;
+            span.style.cssText = `left:${Math.random() * 100}%;font-size:${size}px;animation-duration:${Math.random() * 20 + 12}s;animation-delay:${Math.random() * 18}s;opacity:0;`;
+            bg.appendChild(span);
+        }
+    </script>
+</body>
+
+</html>

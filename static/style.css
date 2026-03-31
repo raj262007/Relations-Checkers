@@ -3,28 +3,28 @@
 @import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
 
 :root {
-    --bg: #f5f3ef;
-    --surface: #ffffff;
-    --surface-2: #faf9f7;
-    --text: #1a1814;
-    --text-muted: #6b6560;
-    --border: #e8e4de;
-    --border-strong: #d4cfc8;
+    --bg: #0a1628;
+    --surface: #0d1b2e;
+    --surface-2: #0f2040;
+    --text: #e8f4ff;
+    --text-muted: #89c4ff;
+    --border: #1e3a5f;
+    --border-strong: #2a4f7a;
 
-    --accent: #1d4ed8;
-    --accent-light: #eff6ff;
-    --accent-hover: #1e40af;
+    --accent: #4da6ff;
+    --accent-light: #0d1b2e;
+    --accent-hover: #74bbff;
     --accent-gradient: linear-gradient(135deg, #1d4ed8 0%, #4f46e5 100%);
 
-    --green: #047857;
-    --green-bg: #ecfdf5;
-    --green-border: #6ee7b7;
-    --red: #b91c1c;
-    --red-bg: #fef2f2;
-    --red-border: #fca5a5;
-    --gold: #b45309;
-    --gold-bg: #fffbeb;
-    --gold-border: #fcd34d;
+    --green: #34d399;
+    --green-bg: #052e1a;
+    --green-border: #065f3a;
+    --red: #f87171;
+    --red-bg: #2e0505;
+    --red-border: #5f0606;
+    --gold: #fbbf24;
+    --gold-bg: #2e1a05;
+    --gold-border: #5f3a06;
 
     --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
     --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
@@ -63,7 +63,7 @@ body {
 .math-bg span {
     position: absolute;
     font-family: 'Crimson Pro', serif;
-    color: rgba(29, 78, 216, 0.07);
+    color: rgba(77, 166, 255, 0.07);
     font-weight: 700;
     user-select: none;
     animation: floatSymbol linear infinite;

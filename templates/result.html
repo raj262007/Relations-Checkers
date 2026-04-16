@@ -71,8 +71,14 @@
                 <p class="prop-rule"><em>∀a ∈ S: (a,a) ∈ R</em></p>
                 {% if reflexive %}
                 <p class="prop-detail">All diagonal pairs present: {{ ref_result | join(', ') }}</p>
+                <div class="prop-explanation prop-explanation-yes">
+                    <strong>📘 Explanation:</strong> A relation R on set S is called <strong>Reflexive</strong> if every element is related to itself, i.e., (a, a) ∈ R for all a ∈ S. Here, all required self-pairs are present, so R is Reflexive.
+                </div>
                 {% else %}
                 <p class="prop-detail">Missing pairs: <strong>{{ ref_result | join(', ') }}</strong></p>
+                <div class="prop-explanation prop-explanation-no">
+                    <strong>📘 Explanation:</strong> A relation R on set S is called <strong>Reflexive</strong> if every element is related to itself, i.e., (a, a) ∈ R for all a ∈ S. Here, the pairs {{ ref_result | join(', ') }} are missing, so R is <strong>NOT Reflexive</strong>.
+                </div>
                 {% endif %}
             </div>
 
@@ -86,8 +92,14 @@
                 <p class="prop-rule"><em>∀(a,b) ∈ R → (b,a) ∈ R</em></p>
                 {% if symmetric %}
                 <p class="prop-detail">All pairs have their symmetric counterpart.</p>
+                <div class="prop-explanation prop-explanation-yes">
+                    <strong>📘 Explanation:</strong> A relation R is called <strong>Symmetric</strong> if whenever (a, b) ∈ R, then (b, a) ∈ R as well. Here, every pair has its reverse also present in R, so R is Symmetric.
+                </div>
                 {% else %}
                 <p class="prop-detail">Missing: <strong>{{ sym_result | join(', ') }}</strong></p>
+                <div class="prop-explanation prop-explanation-no">
+                    <strong>📘 Explanation:</strong> A relation R is called <strong>Symmetric</strong> if whenever (a, b) ∈ R, then (b, a) ∈ R as well. Here, the reverse pairs {{ sym_result | join(', ') }} are absent, so R is <strong>NOT Symmetric</strong>.
+                </div>
                 {% endif %}
             </div>
 
@@ -101,8 +113,14 @@
                 <p class="prop-rule"><em>∀(a,b),(b,c) ∈ R → (a,c) ∈ R</em></p>
                 {% if transitive %}
                 <p class="prop-detail">Transitivity holds for all pairs.</p>
+                <div class="prop-explanation prop-explanation-yes">
+                    <strong>📘 Explanation:</strong> A relation R is called <strong>Transitive</strong> if whenever (a, b) ∈ R and (b, c) ∈ R, then (a, c) ∈ R. Here, all such required pairs are present in R, so R is Transitive.
+                </div>
                 {% else %}
                 <p class="prop-detail">Missing: <strong>{{ trans_result | join(', ') }}</strong></p>
+                <div class="prop-explanation prop-explanation-no">
+                    <strong>📘 Explanation:</strong> A relation R is called <strong>Transitive</strong> if whenever (a, b) ∈ R and (b, c) ∈ R, then (a, c) ∈ R. Here, the pairs {{ trans_result | join(', ') }} should be in R (by transitivity) but are missing, so R is <strong>NOT Transitive</strong>.
+                </div>
                 {% endif %}
             </div>
 
@@ -116,8 +134,14 @@
                 <p class="prop-rule"><em>∀(a,b) ∈ R and a≠b → (b,a) ∉ R</em></p>
                 {% if antisymmetric %}
                 <p class="prop-detail">No violating pairs found.</p>
+                <div class="prop-explanation prop-explanation-yes">
+                    <strong>📘 Explanation:</strong> A relation R is called <strong>Antisymmetric</strong> if for any two different elements a and b, if (a, b) ∈ R then (b, a) ∉ R. Here, no two distinct elements violate this rule, so R is Antisymmetric.
+                </div>
                 {% else %}
                 <p class="prop-detail">Violating: <strong>{{ anti_result | join(', ') }}</strong></p>
+                <div class="prop-explanation prop-explanation-no">
+                    <strong>📘 Explanation:</strong> A relation R is called <strong>Antisymmetric</strong> if for any two different elements a and b, if (a, b) ∈ R then (b, a) ∉ R. Here, both (a, b) and (b, a) exist for {{ anti_result | join(', ') }}, so R is <strong>NOT Antisymmetric</strong>.
+                </div>
                 {% endif %}
             </div>
         </div>
